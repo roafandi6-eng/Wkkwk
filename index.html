@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>JPM KING SUHAI | Layanan Member Premium</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0f1e 0%, #0c1222 100%);
+            color: #eef2ff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        .bg-soft {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: radial-gradient(circle at 30% 20%, rgba(255, 200, 80, 0.08), rgba(0, 0, 0, 0.5));
+        }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 1.5rem 1.2rem 3rem;
+        }
+        .hero-with-img {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.8rem;
+            background: rgba(10, 18, 30, 0.65);
+            backdrop-filter: blur(8px);
+            border-radius: 2.5rem;
+            padding: 1.8rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid rgba(255, 190, 70, 0.3);
+        }
+        .hero-text {
+            flex: 1.2;
+            text-align: left;
+        }
+        .hero-text h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            background: linear-gradient(135deg, #FFE6B0, #FFB347);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .welcome-badge {
+            background: #FFB34722;
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 500;
+            margin: 0.5rem 0;
+            border: 1px solid #FFB34766;
+        }
+        .invite-klik {
+            background: #FFB34722;
+            border: 1px solid #FFB347;
+            border-radius: 60px;
+            padding: 0.7rem 1.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #FFDE9C;
+            margin-top: 1rem;
+        }
+        .invite-klik:hover {
+            background: #FFB34755;
+            color: white;
+        }
+        .hero-image {
+            flex: 0.8;
+            display: flex;
+            justify-content: center;
+        }
+        .hero-image img {
+            max-width: 100%;
+            width: 220px;
+            border-radius: 2rem;
+            box-shadow: 0 15px 25px -8px black;
+            border: 2px solid #ffb347aa;
+        }
+        .list-with-sideimg {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 2rem 0 1rem;
+        }
+        .price-list-area {
+            flex: 2;
+            min-width: 260px;
+        }
+        .side-image-area {
+            flex: 1;
+            min-width: 180px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 2rem;
+            padding: 1rem;
+            text-align: center;
+            backdrop-filter: blur(4px);
+            border: 1px solid #ffb34740;
+            height: fit-content;
+        }
+        .side-image-area img {
+            width: 100%;
+            border-radius: 1.5rem;
+            border: 1px solid #ffb347aa;
+        }
+        .price-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 1.2rem;
+            margin: 1.5rem 0;
+        }
+        .price-card {
+            background: rgba(12, 20, 30, 0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 1.8rem;
+            padding: 1rem 0.8rem;
+            text-align: center;
+            transition: 0.2s;
+            border: 1px solid rgba(255, 200, 100, 0.3);
+        }
+        .price-card:hover {
+            transform: translateY(-5px);
+            border-color: #FFB347;
+        }
+        .price-card .harga {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: #FFD966;
+        }
+        .price-card .member {
+            font-size: 1rem;
+            font-weight: 600;
+            background: #FFB34720;
+            display: inline-block;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+        }
+        .badge-star {
+            background: #FFB347;
+            color: #1f1a0c;
+            font-size: 0.7rem;
+            font-weight: bold;
+            padding: 0.2rem 0.6rem;
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 6px;
+        }
+        .order-btn-small {
+            margin-top: 0.9rem;
+            background: #FFB347;
+            border: none;
+            padding: 0.45rem 1rem;
+            border-radius: 40px;
+            font-weight: bold;
+            color: #0a0e1a;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .order-btn-small:hover {
+            background: #ffa01e;
+        }
+        .bonus-banner {
+            background: linear-gradient(95deg, #f09819, #ffc107);
+            color: #1a1a2a;
+            padding: 0.7rem;
+            border-radius: 50px;
+            text-align: center;
+            font-weight: 800;
+            margin: 0 0 1rem 0;
+        }
+        .keuntungan {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 2rem;
+            padding: 1.2rem;
+            margin: 1.8rem 0;
+            justify-content: center;
+        }
+        .keuntungan-item {
+            flex: 1 1 150px;
+            background: #ffffff0c;
+            padding: 0.6rem;
+            border-radius: 1.5rem;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+        .keuntungan-item i {
+            font-size: 1.5rem;
+            color: #FFB347;
+            margin-bottom: 6px;
+            display: block;
+        }
+        .order-wa-area {
+            background: rgba(0,0,0,0.45);
+            border-radius: 2rem;
+            padding: 1.4rem;
+            margin: 1.5rem 0;
+            text-align: center;
+        }
+        .btn-order-besar {
+            background: #25D366;
+            color: white;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            padding: 0.9rem 1.5rem;
+            border-radius: 60px;
+            width: 100%;
+            max-width: 360px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+        .btn-order-besar:hover {
+            background: #20b859;
+        }
+        .payment-section {
+            background: #0e1625dd;
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            padding: 1.2rem 1.5rem;
+            margin-top: 1rem;
+            border: 1px solid #ffb34755;
+        }
+        .payment-methods {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 0.8rem;
+        }
+        .pay-item {
+            background: #1e2a3a;
+            border-radius: 1.5rem;
+            padding: 0.4rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+        .copy-number {
+            background: #2a3b4e;
+            padding: 0.2rem 0.7rem;
+            border-radius: 40px;
+            font-family: monospace;
+            cursor: pointer;
+        }
+        .copy-number:hover {
+            background: #ffb347;
+            color: #0a0f1e;
+        }
+        footer {
+            text-align: center;
+            margin-top: 2.5rem;
+            font-size: 0.7rem;
+            opacity: 0.7;
+        }
+        @media (max-width: 750px) {
+            .hero-with-img { flex-direction: column; text-align: center; }
+            .hero-text { text-align: center; }
+            .list-with-sideimg { flex-direction: column; }
+            .side-image-area { max-width: 280px; margin: 0 auto; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="bg-soft"></div>
+<div class="container">
+
+    <div class="hero-with-img">
+        <div class="hero-text">
+            <h1><i class="fas fa-crown"></i> HALO KAK! <i class="fas fa-smile-wink"></i><br> SELAMAT DATANG DI WEBSITE JPM KING SUHAI</h1>
+            <div class="welcome-badge"><i class="fas fa-gem"></i> #1 JPM Premium Indonesia</div>
+            <div id="triggerListBtn" class="invite-klik">
+                <i class="fas fa-hand-point-right"></i> UNTUK MELIHAT LIST JPM DAN HARGA NYA BISA DI KLIK YA KAK 🙏 <i class="fas fa-arrow-down"></i>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://placehold.co/400x400/1e293b/FFB347?text=JPM+KING" alt="JPM KING SUHAI">
+        </div>
+    </div>
+
+    <div id="listJpmContainer" style="display: none;">
+        <div class="bonus-banner">
+            🔥 ORDER DI ATAS 10K DAPAT BONUS 50 MEMBER !! 🔥🔥
+        </div>
+        <div class="list-with-sideimg">
+            <div class="price-list-area">
+                <h3><i class="fas fa-clipboard-list"></i> 📋 DAFTAR HARGA:</h3>
+                <div class="price-grid" id="priceGrid"></div>
+            </div>
+            <div class="side-image-area">
+                <img src="https://placehold.co/300x300/232a3a/FFC107?text=MEMBER+AKTIF" alt="Member Aktif">
+                <p><i class="fas fa-check-circle" style="color: #FFB347;"></i> Member Indo + Bonus setiap order</p>
+                <div style="margin-top: 10px; font-size: 0.75rem;">⚡ Langsung gas tanpa antri</div>
+            </div>
+        </div>
+        <div class="keuntungan">
+            <div class="keuntungan-item"><i class="fas fa-bolt"></i> Proses cepat & aman</div>
+            <div class="keuntungan-item"><i class="fas fa-rocket"></i> Respon super cepat</div>
+            <div class="keuntungan-item"><i class="fas fa-users"></i> Tanpa antri, langsung gas!</div>
+            <div class="keuntungan-item"><i class="fas fa-gift"></i> Bonus member pasti ada 🎁</div>
+            <div class="keuntungan-item"><i class="fas fa-user-check"></i> Member pasti aktif dan indo cuy</div>
+        </div>
+        <div class="order-wa-area">
+            <button id="bigOrderBtn" class="btn-order-besar"><i class="fab fa-whatsapp"></i> KLIK UNTUK ORDER VIA WHATSAPP</button>
+            <p style="margin-top: 10px;"><i class="fas fa-comment-dots"></i> Klik tombol di atas untuk order langsung</p>
+        </div>
+    </div>
+
+    <div class="payment-section">
+        <h3><i class="fas fa-credit-card"></i> 💸 PEMBAYARAN</h3>
+        <div class="payment-methods">
+            <div class="pay-item"><i class="fas fa-university"></i> DANA: <span id="danaNumber" class="copy-number" data-number="087864484313">087864484313</span> <i class="fas fa-copy" style="cursor:pointer;" onclick="copyToClipboard('087864484313', 'DANA')"></i></div>
+            <div class="pay-item"><i class="fab fa-google-pay"></i> GOPAY: <span id="gopayNumber" class="copy-number" data-number="087864484313">087864484313</span> <i class="fas fa-copy" style="cursor:pointer;" onclick="copyToClipboard('087864484313', 'GOPAY')"></i></div>
+            <div class="pay-item"><i class="fas fa-qrcode"></i> QRIS CHAT ADMIN YA</div>
+        </div>
+        <p style="font-size: 0.7rem; margin-top: 10px;"><i class="fas fa-info-circle"></i> * Klik nomor untuk menyalin, teks lain tidak bisa disalin selain nomor pembayaran</p>
+    </div>
+    <footer>© JPM KING SUHAI | Layanan Terpercaya | Member aktif Indo</footer>
+</div>
+
+<script>
+    const daftarHarga = [
+        { harga: "5K", member: "50 Member" }, { harga: "6K", member: "60 Member" },
+        { harga: "7K", member: "70 Member" }, { harga: "8K", member: "80 Member" },
+        { harga: "9K", member: "90 Member" }, { harga: "10K", member: "100 Member" },
+        { harga: "15K", member: "150 Member" }, { harga: "20K", member: "200 Member" },
+        { harga: "25K", member: "250 Member" }, { harga: "30K", member: "300 Member" },
+        { harga: "35K", member: "350 Member" }, { harga: "40K", member: "400 Member" },
+        { harga: "45K", member: "450 Member" }, { harga: "50K", member: "513 Member ⭐", star: true },
+        { harga: "100K", member: "FULL MEMBER 💯", star: true }
+    ];
+
+    function renderPriceList() {
+        const grid = document.getElementById('priceGrid');
+        if (!grid) return;
+        grid.innerHTML = '';
+        daftarHarga.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'price-card';
+            let starBadge = item.star ? '<div class="badge-star"><i class="fas fa-star"></i> BEST DEAL</div>' : '';
+            card.innerHTML = `
+                <div class="harga">${item.harga}</div>
+                <div class="member">👥 ${item.member}</div>
+                ${starBadge}
+                <button class="order-btn-small" data-harga="${item.harga}" data-member="${item.member}"><i class="fab fa-whatsapp"></i> ORDER SEKARANG</button>
+            `;
+            grid.appendChild(card);
+        });
+        document.querySelectorAll('.order-btn-small').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const harga = btn.getAttribute('data-harga');
+                const member = btn.getAttribute('data-member');
+                sendToWhatsApp(harga, member);
+            });
+        });
+    }
+
+    function sendToWhatsApp(harga = null, member = null) {
+        let message = "HALO KAK SAYA MAU ORDER";
+        if (harga && member) message += `%0A%0A📦 Saya mau order: ${harga} - ${member}`;
+        window.open(`https://wa.me/639752925414?text=${message}`, '_blank');
+    }
+
+    window.copyToClipboard = (text, method) => {
+        navigator.clipboard.writeText(text).then(() => alert(`✅ Nomor ${method} berhasil disalin: ${text}`));
+    };
+
+    document.getElementById('triggerListBtn').addEventListener('click', () => {
+        const list = document.getElementById('listJpmContainer');
+        if (list.style.display === 'none') {
+            list.style.display = 'block';
+            list.scrollIntoView({ behavior: 'smooth' });
+            if (document.getElementById('priceGrid').children.length === 0) renderPriceList();
+        }
+    });
+    document.getElementById('bigOrderBtn').addEventListener('click', () => sendToWhatsApp());
+    document.querySelectorAll('.copy-number').forEach(span => {
+        span.addEventListener('click', () => copyToClipboard(span.dataset.number, span.id === 'danaNumber' ? 'DANA' : 'GOPAY'));
+    });
+</script>
+</body>
+  </html>
